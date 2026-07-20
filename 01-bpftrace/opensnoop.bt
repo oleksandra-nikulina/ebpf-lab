@@ -1,0 +1,11 @@
+#!/usr/bin/env bpftrace
+/*
+ * Traces file opens system-wide, filtering out bpftrace's own
+ * activity and the SSH session's noise so the output stays readable.
+ */
+
+tracepoint:syscalls:sys_enter_openat
+/comm != "bpftrace" && comm != "sshd"/
+{
+    printf("%-6d %-16s %s\n", pid, comm, str(args.filename));
+}

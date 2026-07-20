@@ -1,0 +1,16 @@
+#!/usr/bin/env bpftrace
+/*
+ * Counts syscalls per process name using a bpftrace map (@).
+ * Maps live in the kernel; bpftrace prints them for you on exit.
+ */
+
+tracepoint:raw_syscalls:sys_enter
+{
+    @[comm] = count();
+}
+
+interval:s:5
+{
+    print(@);
+    clear(@);
+}

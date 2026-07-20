@@ -1,0 +1,10 @@
+#!/usr/bin/env bpftrace
+/*
+ * Fires every time any process on the system calls execve() —
+ * i.e. every time a new program is run.
+ */
+
+tracepoint:syscalls:sys_enter_execve
+{
+    printf("%-6d %-16s %s\n", pid, comm, str(args.filename));
+}
